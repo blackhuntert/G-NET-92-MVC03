@@ -13,3 +13,4 @@ public class PlanRepository : IPlanRepository
     public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default) =>
         await _dbContext.Plans.AsNoTracking().ToListAsync(ct);
 }
+    
