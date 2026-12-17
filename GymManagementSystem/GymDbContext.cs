@@ -12,7 +12,7 @@ public class GymDbContext : DbContext
     {
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymManagementDb;Trusted_Connection=true;TrustServerCertificate=true");
+            optionsBuilder.UseSqlServer("Server=.\\SQLEXPRESS;Database=GymManagementDb;Trusted_Connection=True;TrustServerCertificate=True;");
         }
     }
     public GymDbContext(DbContextOptions<GymDbContext> options)
