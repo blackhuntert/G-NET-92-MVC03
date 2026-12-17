@@ -1,0 +1,41 @@
+@model IEnumerable<Plan>
+@{
+    ViewData["Title"] = "Plans";
+}
+
+<h1>Plans</h1>
+<p>What members can subscribe to</p>
+<div class="callout">
+    <i class="bi bi-shield-check"></i> A plan with <strong>active or upcoming memberships</strong> can't be edited or deactivated.
+</div>
+
+@if (!Model.Any())
+{
+    <h3>No plans found</h3>
+}
+else
+{
+    <div class="grid-cards">
+        @foreach (var plan in Model)
+        {
+            <div class="card-r plan-card @(plan.IsActive ? "" : "inactive")">
+                <h2 class="plan-name">@plan.Name</h2>
+                <span class="badge-r @(plan.IsActive ? "badge-ok" : "badge-mute")">@(plan.IsActive ? "Active" : "Inactive")</span>
+                <div class="plan-price">@plan.Price.ToString("N0") <small>EGP</small></div>
+                <div class="plan-meta"><i class="bi bi-calendar-range"></i> @plan.DurationDays days</div>
+                <p class="plan-desc">@plan.Description</p>
+                <div class="card-foot">
+                    @if (plan.IsActive)
+                    {
+                        <a class="btn-r" asp-action="Edit" asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
+                        <button type="button" class="btn-r btn-soft-danger">Deactivate</button>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn-r btn-soft-ok">Activate</button>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
